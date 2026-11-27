@@ -4,7 +4,7 @@ import { Viaje } from '../../../../core/models/viaje';
 
 @Component({
   selector: 'app-card-viaje',
-  imports: [CurrencyPipe],
+  imports: [CurrencyPipe], //Transforms a number to a currency string
   templateUrl: './card-viaje.html',
 })
 export class CardViaje {
