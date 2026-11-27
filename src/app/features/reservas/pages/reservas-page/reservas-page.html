@@ -1,1 +1,106 @@
-<p>reservas-page works!</p>
+<div class="container py-4">
+  <h1 class="mb-4">Reservas</h1>
+
+  <div class="row g-4">
+    <!-- FORMULARIO DE NUEVA RESERVA -->
+    <div class="col-12 col-lg-5">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title mb-3">Nueva reserva</h5>
+
+          @if (confirmacion()) {
+            <div class="alert alert-success">{{ confirmacion() }}</div>
+          }
+
+          <form [formGroup]="form" (ngSubmit)="reservar()" novalidate>
+
+            <div class="mb-3">
+              <label for="viajeId" class="form-label">Viaje</label>
+              <!-- form-select: estilo de Bootstrap para desplegables -->
+              <select id="viajeId" class="form-select" formControlName="viajeId"
+                      [class.is-invalid]="f.viajeId.invalid && f.viajeId.touched">
+                <option value="">Elige un viaje...</option>
+                <!-- Una <option> por cada viaje cargado del JSON -->
+                @for (v of viajes(); track v.id) {
+                  <option [value]="v.id">{{ v.nombre }} ({{ v.precio | currency: 'EUR' }})</option>
+                }
+              </select>
+              <div class="invalid-feedback">Debes elegir un viaje.</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="nombre" class="form-label">Nombre</label>
+              <input id="nombre" type="text" class="form-control" formControlName="nombre"
+                     [class.is-invalid]="f.nombre.invalid && f.nombre.touched" />
+              <div class="invalid-feedback">
+                @if (f.nombre.errors?.['required']) { El nombre es obligatorio. }
+                @else if (f.nombre.errors?.['minlength']) { Mínimo 3 caracteres. }
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input id="email" type="email" class="form-control" formControlName="email"
+                     [class.is-invalid]="f.email.invalid && f.email.touched" />
+              <div class="invalid-feedback">
+                @if (f.email.errors?.['required']) { El email es obligatorio. }
+                @else if (f.email.errors?.['email']) { Introduce un email válido. }
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-7 mb-3">
+                <label for="fecha" class="form-label">Fecha</label>
+                <input id="fecha" type="date" class="form-control" formControlName="fecha"
+                       [class.is-invalid]="f.fecha.invalid && f.fecha.touched" />
+                <div class="invalid-feedback">
+                  @if (f.fecha.errors?.['required']) { La fecha es obligatoria. }
+                  @else if (f.fecha.errors?.['fechaPasada']) { La fecha no puede ser pasada. }
+                </div>
+              </div>
+              <div class="col-5 mb-3">
+                <label for="personas" class="form-label">Personas</label>
+                <input id="personas" type="number" class="form-control" formControlName="personas"
+                       [class.is-invalid]="f.personas.invalid && f.personas.touched" />
+                <div class="invalid-feedback">Entre 1 y 10.</div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-success">Reservar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- LISTA DE RESERVAS HECHAS -->
+    <div class="col-12 col-lg-7">
+      <h5 class="mb-3">Mis reservas</h5>
+      <!-- table-responsive: en pantallas pequeñas la tabla hace scroll horizontal -->
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th>Viaje</th><th>Fecha</th><th>Personas</th><th>Total</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of reservas(); track r.id) {
+              <tr>
+                <td>{{ r.viajeNombre }}<br /><small class="text-muted">{{ r.nombre }}</small></td>
+                <td>{{ r.fecha | date: 'dd/MM/yyyy' }}</td>
+                <td>{{ r.personas }}</td>
+                <td>{{ r.total | currency: 'EUR' }}</td>
+                <td>
+                  <button class="btn btn-outline-danger btn-sm" (click)="cancelar(r.id)">Cancelar</button>
+                </td>
+              </tr>
+            } @empty {
+              <!-- @empty se muestra cuando la lista está vacía -->
+              <tr><td colspan="5" class="text-center text-muted">Todavía no tienes reservas.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
