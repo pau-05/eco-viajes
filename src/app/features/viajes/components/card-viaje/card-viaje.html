@@ -1,1 +1,9 @@
-<p>card-viaje works!</p>
+<div class="card h-100 shadow-sm">
+  <img [src]="'assets/img/' + viaje.imagen" class="card-img-top" [alt]="viaje.nombre" />
+  <div class="card-body">
+    <h5 class="card-title">{{ viaje.nombre }}</h5>
+    <h6 class="card-subtitle mb-2 text-muted">{{ viaje.pais }}</h6>
+    <p class="card-text">{{ viaje.descripcion }}</p>
+  </div>
+  <div class="card-footer fw-bold">{{ viaje.precio | currency: 'EUR' }}</div>
+</div>
