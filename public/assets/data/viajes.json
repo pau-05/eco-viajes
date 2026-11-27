@@ -1,1 +1,34 @@
-[]
+[
+    {
+        "id": 1,
+        "nombre": "Ruta Verde en Asturias",
+        "pais": "España",
+        "precio": 320,
+        "descripcion": "Trekking ecológico y degustación de productos locales",
+        "imagen": "asturias.jpg"
+    },
+    {
+        "id": 2,
+        "nombre": "Selva Amazónica Responsable",
+        "pais": "Perú",
+        "precio": 890,
+        "descripcion": "Experiencia con comunidades y guía ambiental",
+        "imagen": "amazonia.jpg"
+    },
+    {
+        "id": 3,
+        "nombre": "Fiordos en Kayak",
+        "pais": "Noruega",
+        "precio": 1250,
+        "descripcion": "Remo en kayak por los fiordos con alojamiento de bajo impacto",
+        "imagen": "fiordos.jpg"
+    },
+    {
+        "id": 4,
+        "nombre": "Cultura Bereber en el Atlas",
+        "pais": "Marruecos",
+        "precio": 540,
+        "descripcion": "Senderismo y convivencia con familias locales",
+        "imagen": "atlas.jpg"
+    }
+]

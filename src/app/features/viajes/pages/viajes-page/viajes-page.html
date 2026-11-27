@@ -1,1 +1,10 @@
-<p>viajes-page works!</p>
+<div class="container py-4">
+  <h1 class="mb-4">Viajes sostenibles</h1>
+  <div class="row g-4">
+    @for (viaje of viajes$ | async; track viaje.id) {
+      <div class="col-12 col-md-6 col-lg-3">
+        <app-card-viaje [viaje]="viaje" />
+      </div>
+    }
+  </div>
+</div>
