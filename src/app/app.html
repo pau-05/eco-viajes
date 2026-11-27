@@ -1,2 +1,13 @@
 <!--<button class="btn btn-success m-3">Bootstrap funciona</button>-->
-<router-outlet />
+<!-- d-flex + flex-column + min-vh-100: la página ocupa como mínimo toda la altura de la ventana -->
+<div class="d-flex flex-column min-vh-100">
+  <app-navbar />
+
+  <!-- flex-grow-1: el contenido se estira y empuja el footer hacia abajo -->
+  <main class="flex-grow-1">
+    <!-- Aquí Angular pinta el componente de la ruta activa (home, viajes...) -->
+    <router-outlet />
+  </main>
+
+  <app-footer />
+</div>
