@@ -1,0 +1,36 @@
+<!-- HERO: bloque grande de bienvenida.
+     bg-success + text-white: fondo verde y texto blanco. py-5: espacio vertical -->
+<section class="hero bg-success text-white text-center py-5">
+  <div class="container py-5">
+    <!-- display-4: título grande de Bootstrap -->
+    <h1 class="display-4 fw-bold">Viaja verde.</h1>
+    <p class="lead mb-4">Explora el mundo cuidando el planeta.</p>
+
+    <!-- Llamada a la acción: lleva al catálogo de viajes -->
+    <a routerLink="/viajes" class="btn btn-light btn-lg">Ver viajes</a>
+  </div>
+</section>
+
+<!-- PILARES: tres tarjetas -->
+<section class="container py-5">
+  <h2 class="text-center mb-4">Nuestros pilares</h2>
+
+  <!-- row + col-*: sistema de rejilla.
+       En móvil (col-12) las tarjetas se apilan; desde md (col-md-4) van tres en fila -->
+  <div class="row g-4">
+    <!-- @for repite este bloque por cada elemento de "pilares".
+         "track" ayuda a Angular a identificar cada elemento (aquí, por su título) -->
+    @for (pilar of pilares; track pilar.titulo) {
+      <div class="col-12 col-md-4">
+        <!-- h-100: todas las tarjetas igualan su altura -->
+        <div class="card h-100 text-center shadow-sm">
+          <div class="card-body">
+            <div class="display-4 mb-2">{{ pilar.icono }}</div>
+            <h5 class="card-title">{{ pilar.titulo }}</h5>
+            <p class="card-text">{{ pilar.descripcion }}</p>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

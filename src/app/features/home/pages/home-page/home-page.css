@@ -1,0 +1,4 @@
+/* Degradado verde para el hero. Sobrescribe el color plano de bg-success */
+.hero {
+  background: linear-gradient(135deg, #198754, #2624ad) !important;
+}

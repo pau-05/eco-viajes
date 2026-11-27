@@ -1,0 +1,31 @@
+<!-- navbar-expand-lg: en pantallas grandes se ve el menú entero; en móvil se colapsa en un botón -->
+<nav class="navbar navbar-expand-lg bg-success navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/home">EcoViajes</a>
+
+    <!-- Botón hamburguesa. data-bs-* lo gestiona el JS de Bootstrap que añadimos en angular.json -->
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+            aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menuPrincipal">
+      <ul class="navbar-nav ms-auto">
+        <!-- routerLinkActive="active": Bootstrap resalta el enlace con la clase "active" -->
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/home" routerLinkActive="active">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/viajes" routerLinkActive="active">Viajes</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/reservas" routerLinkActive="active">Reservas</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/contacto" routerLinkActive="active">Contacto</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
