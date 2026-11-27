@@ -1,1 +1,77 @@
-<p>contacto-page works!</p>
+<div class="container py-4">
+  <h1 class="mb-4">Contacto</h1>
+
+  <div class="row g-4">
+    <!-- Columna de información de atención al cliente -->
+    <div class="col-12 col-md-5">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Atención al cliente</h5>
+          <p class="mb-1"><strong>Email:</strong> info@ecoviajes.example</p>
+          <p class="mb-1"><strong>Teléfono:</strong> +34 900 000 000</p>
+          <p class="mb-0"><strong>Horario:</strong> lunes a viernes, 9:00 a 18:00</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Columna del formulario -->
+    <div class="col-12 col-md-7">
+      @if (enviado()) {
+        <div class="alert alert-success">¡Gracias! Hemos recibido tu mensaje y te responderemos pronto.</div>
+      }
+
+      <!-- [formGroup] enlaza la plantilla con "form" del componente.
+           (ngSubmit) se dispara al enviar. novalidate desactiva la validación nativa del navegador
+           para que mande Angular -->
+      <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+
+        <div class="mb-3">
+          <label for="nombre" class="form-label">Nombre</label>
+          <!-- formControlName enlaza el input con el control "nombre".
+               is-invalid (Bootstrap) pone el borde rojo y muestra el mensaje de debajo.
+               Solo lo aplicamos si el campo es inválido Y el usuario ya pasó por él (touched) -->
+          <input id="nombre" type="text" class="form-control"
+                 formControlName="nombre"
+                 [class.is-invalid]="f.nombre.invalid && f.nombre.touched" />
+          <!-- invalid-feedback solo es visible si el input anterior tiene is-invalid -->
+          <div class="invalid-feedback">
+            @if (f.nombre.errors?.['required']) { El nombre es obligatorio. }
+            @else if (f.nombre.errors?.['minlength']) { Mínimo 3 caracteres. }
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input id="email" type="email" class="form-control"
+                 formControlName="email"
+                 [class.is-invalid]="f.email.invalid && f.email.touched" />
+          <div class="invalid-feedback">
+            @if (f.email.errors?.['required']) { El email es obligatorio. }
+            @else if (f.email.errors?.['email']) { Introduce un email válido. }
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="asunto" class="form-label">Asunto</label>
+          <input id="asunto" type="text" class="form-control"
+                 formControlName="asunto"
+                 [class.is-invalid]="f.asunto.invalid && f.asunto.touched" />
+          <div class="invalid-feedback">El asunto es obligatorio.</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="mensaje" class="form-label">Mensaje</label>
+          <textarea id="mensaje" rows="4" class="form-control"
+                    formControlName="mensaje"
+                    [class.is-invalid]="f.mensaje.invalid && f.mensaje.touched"></textarea>
+          <div class="invalid-feedback">
+            @if (f.mensaje.errors?.['required']) { El mensaje es obligatorio. }
+            @else if (f.mensaje.errors?.['minlength']) { Mínimo 10 caracteres. }
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-success">Enviar</button>
+      </form>
+    </div>
+  </div>
+</div>
