@@ -1,0 +1,1 @@
+import{r as $,t as ke,u as D}from"./main-A5LFZQUL.js";var i=class t{http=D(ke);getViajes(){return this.http.get(`assets/data/viajes.json`)}static ɵfac=function(o){return new(o||t)};static ɵprov=$({token:t,factory:t.ɵfac,providedIn:`root`})};export{i as t};
